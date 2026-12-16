@@ -24,11 +24,11 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
 .page{width:min(460px,100%);margin:0 auto;padding:26px 16px 34px}.page-logo{margin-bottom:18px}
 .payment-card{background:#fff;border-radius:26px;padding:24px 20px;box-shadow:0 28px 70px rgba(0,0,0,.42)}
 .payment-card h1{margin:0;text-align:center;font-family:Archivo,sans-serif;font-size:30px;line-height:1.1;letter-spacing:-.03em}
-.subtitle{margin:8px 0 20px;text-align:center;color:#5f6d58;font-size:15px;font-weight:700}
+.subtitle{margin:9px auto 20px;max-width:360px;text-align:center;color:#5f6d58;font-size:15px;line-height:1.5;font-weight:700}
 .amount-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .amount-btn{min-height:48px;border:1.5px solid #d8e6cf;background:#f7fbf3;color:#173000;border-radius:12px;padding:8px 2px;font-size:12px;font-weight:900;cursor:pointer}
 .amount-btn.selected{background:#8dff2e;border-color:#3f9d00;color:#0b1800}.amount-btn:disabled{opacity:.62;cursor:wait}
-.amount-btn:focus-visible,.pay-btn:focus-visible,.whatsapp-btn:focus-visible,.email-field input:focus-visible{outline:3px solid rgba(88,180,0,.35);outline-offset:2px}
+.amount-btn:focus-visible,.pay-btn:focus-visible,.whatsapp-btn:focus-visible,.help-btn:focus-visible,.email-field input:focus-visible{outline:3px solid rgba(88,180,0,.35);outline-offset:2px}
 .account-area{margin-top:16px}.connected-account{display:none;background:#efffdf;border:1px solid #a9df7d;border-radius:14px;padding:13px 14px}.connected-account.show{display:block}
 .connected-account small{display:block;color:#4c6b3c;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .connected-account b{display:block;margin-top:4px;color:#1d5c00;font-size:14.5px;line-height:1.4;word-break:break-word}
@@ -39,27 +39,28 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
 .whatsapp-area{display:none}.whatsapp-area.show{display:block}
 .whatsapp-btn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:#25d366;color:#063b22;padding:14px 16px;font-size:15.5px;font-weight:900}
 .whatsapp-btn svg{width:23px;height:23px;flex:0 0 23px}.whatsapp-change{display:block;margin:9px 0 0 auto}
+.help-btn{width:100%;min-height:52px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;background:#25d366;color:#063b22;padding:14px 16px;font-size:16px;font-weight:900}.help-btn:hover{background:#1fc75c}.help-btn svg{width:23px;height:23px;flex:0 0 23px}
 .pay-btn{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:#8dff2e;color:#0b1800;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16.5px;font-weight:900;cursor:pointer}
 .pay-btn:disabled{opacity:.65;cursor:wait}.payment-note{margin:12px 4px 0;color:#66745e;font-size:12.5px;line-height:1.5;font-weight:700;text-align:center}
-.payment-status{display:none;margin-top:14px;padding:14px 12px;border-radius:14px;background:#fff7f7;border:1px solid #f0caca;color:#7a1d1d;text-align:center}.payment-status.show{display:block}
-.status-main{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:900;line-height:1.35}
+.payment-status{display:none;margin-top:14px;padding:2px 0 0;color:#7a1d1d;text-align:center}.payment-status.show{display:block}
+.status-main{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:10px 15px;background:#ffe3e3;border:1.5px solid #b71c1c;border-radius:999px;font-size:14px;font-weight:900;line-height:1.35}
 .status-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#e53935;box-shadow:0 0 0 4px rgba(229,57,53,.14)}
 .status-dot.waiting{animation:statusBlink .75s ease-in-out infinite alternate}@keyframes statusBlink{from{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(.82)}}
 .connecting-area{display:none;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:10px}.payment-status.connecting .connecting-area{display:flex}
-.connecting-text{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.connecting-text{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;animation:carregandoCores 1.2s linear infinite}
+@keyframes carregandoCores{0%,100%{color:#1b8a00}33%{color:#d9a400}66%{color:#d32f2f}}
 .connecting-shape{width:34px;height:34px;background:#58b400;transition:clip-path .32s,border-radius .32s,transform .32s}
 .connecting-shape.shape-square{border-radius:5px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .connecting-shape.shape-triangle{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .connecting-shape.shape-circle{border-radius:50%;clip-path:circle(50% at 50% 50%)}
-.connecting-shape.shape-star{border-radius:0;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);animation:shapePulse .55s ease-in-out infinite alternate}
-@keyframes shapePulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.connecting-shape.shape-star{border-radius:0;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)}
 .confirmed-area{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#efffdf;border:1px solid #a9df7d;color:#1d5c00}.confirmed-area.show{display:block}
 .confirmed-main{display:flex;align-items:flex-start;gap:11px}.confirmed-dot{width:15px;height:15px;flex:0 0 15px;margin-top:3px;border-radius:50%;background:#2e9e00;box-shadow:0 0 0 4px rgba(46,158,0,.15)}
 .confirmed-main b{display:block;font-size:14.5px;line-height:1.35}.confirmed-main span{display:block;margin-top:3px;color:#41652f;font-size:13.5px;line-height:1.45;font-weight:700;word-break:break-word}
 .cadastro-aviso{display:none;margin-top:11px;padding:11px 12px;border-radius:11px;background:#fff8e1;border:1px solid #f0d48a;color:#6b4e00;font-size:13px;font-weight:700;line-height:1.5}
 .cadastro-aviso.show{display:block}.cadastro-aviso.ok{background:#fff;border-color:#b9df9d;color:#1d5c00}
 @media(max-width:420px){.login-card{padding:28px 20px 24px}.page{padding:20px 12px 28px}.payment-card{padding:21px 15px;border-radius:22px}.amount-grid{gap:6px}.amount-btn{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){.status-dot.waiting,.connecting-shape.shape-star{animation:none}.connecting-shape{transition:none}}
+@media(prefers-reduced-motion:reduce){.status-dot.waiting,.connecting-text{animation:none}.connecting-shape{transition:none}}
 </style>
 </head>
 <body class="gate-open">
@@ -78,7 +79,7 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
   <div class="page-logo"><img src="Zupi_Logo_Sem_Fundo.png" alt="Zupi"></div>
   <section class="payment-card" id="pagamento" aria-label="Ajudar o Zupi">
     <h1>Ajude o Zupi</h1>
-    <p class="subtitle">Escolha um valor.</p>
+    <p class="subtitle">A sua parte em nos ajudar vai fazer com que o Zupi cresça a cada dia mais.</p>
 
     <div class="amount-grid" aria-label="Escolha um valor de R$ 1,00 a R$ 15,00">
       <button type="button" class="amount-btn" data-amount="1" aria-pressed="false">R$ 1,00</button>
@@ -121,7 +122,7 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
 
     <div class="payment-status" id="paymentStatus" aria-live="polite">
       <div class="status-main"><span class="status-dot waiting" aria-hidden="true"></span><span id="paymentStatusText">Aguardando pagamento...</span></div>
-      <div class="connecting-area" aria-hidden="true"><div class="connecting-text">Conectando...</div><div class="connecting-shape shape-square" id="connectingShape"></div></div>
+      <div class="connecting-area" aria-hidden="true"><div class="connecting-text">Carregando...</div><div class="connecting-shape shape-square" id="connectingShape"></div></div>
     </div>
 
     <div class="confirmed-area" id="confirmedArea" aria-live="polite">
@@ -131,6 +132,11 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
       </div>
       <div class="cadastro-aviso" id="cadastroAviso"></div>
     </div>
+
+    <a class="help-btn" href="https://wa.me/5562995679219?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Zupi." target="_blank" rel="noopener" aria-label="Ajuda pelo WhatsApp">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.1 3C8.9 3 3 8.8 3 16c0 2.6.8 5.1 2.2 7.2L3 29l6-2.1c2 1.2 4.4 1.9 7.1 1.9 7.2 0 13-5.8 13-13S23.3 3 16.1 3Zm0 23.7c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.8 1.7 1.7-4.6-.3-.5C4.7 19.3 4.1 17.7 4.1 16c0-6.6 5.4-12 12-12s12 5.4 12 12-5.4 10.7-12 10.7Zm6.6-8c-.4-.2-2.1-1-2.5-1.2-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-2-1-3.3-1.8-4.6-4-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.1-.9 2.4-1.7.3-.9.3-1.6.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg>
+      Ajuda
+    </a>
   </section>
 </main>
 
@@ -157,6 +163,7 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
   var cadastroAviso=document.getElementById('cadastroAviso');
   var loginGate=document.getElementById('loginGate');
   var connectingTimers=[];
+  var connectingInterval=null;
   var ultimoAquecimento=0;
 
   function money(value){return 'R$ '+Number(value).toLocaleString('pt-BR')+',00';}
@@ -177,6 +184,7 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
   function pararAnimacaoConectando(){
     for(var i=0;i<connectingTimers.length;i++) clearTimeout(connectingTimers[i]);
     connectingTimers=[];
+    if(connectingInterval){clearInterval(connectingInterval);connectingInterval=null;}
     paymentStatus.classList.remove('connecting');
   }
   function showPaymentStatus(text){paymentStatusText.textContent=text;paymentStatus.classList.add('show');}
@@ -184,11 +192,14 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
   function iniciarAnimacaoConectando(){
     pararAnimacaoConectando();
     paymentStatus.classList.add('connecting');
-    function trocarForma(classe){connectingShape.className='connecting-shape '+classe;}
-    trocarForma('shape-square');
-    connectingTimers.push(setTimeout(function(){trocarForma('shape-triangle');},400));
-    connectingTimers.push(setTimeout(function(){trocarForma('shape-circle');},800));
-    connectingTimers.push(setTimeout(function(){trocarForma('shape-star');},1200));
+    var formas=['shape-square','shape-triangle','shape-circle','shape-star'];
+    var formaAtual=0;
+    function trocarForma(){connectingShape.className='connecting-shape '+formas[formaAtual];}
+    trocarForma();
+    connectingInterval=setInterval(function(){
+      formaAtual=(formaAtual+1)%formas.length;
+      trocarForma();
+    },400);
     return new Promise(function(resolve){setTimeout(resolve,1500);});
   }
   function aquecerServidorPagamento(){
