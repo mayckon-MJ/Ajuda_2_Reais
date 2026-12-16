@@ -104,7 +104,7 @@
   section[id],.payment-card[id]{scroll-margin-top:80px}
   @keyframes paymentHighlight{0%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 0 rgba(141,255,46,.0)}25%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 6px rgba(141,255,46,.85)}100%{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 0 rgba(141,255,46,0)}}
   .payment-card.payment-highlight{animation:paymentHighlight 1.4s ease-out 2}
-  @media(prefers-reduced-motion:reduce){.payment-card.payment-highlight{animation:none}.status-dot.waiting{animation:none}}
+  @media(prefers-reduced-motion:reduce){.payment-card.payment-highlight{animation:none}.status-dot.waiting{animation:none}.connecting-shape{transition:none;animation:none}}
   .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700;display:flex;align-items:center;gap:10px}
   .kicker::before{content:"";width:28px;height:2px;background:var(--lime);display:block}
   h2{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.98;font-size:clamp(32px,5.5vw,52px);margin:14px 0 0;text-transform:uppercase}
@@ -183,6 +183,13 @@
   .payment-amount{margin-top:4px;background:#f0ffe0;border:1px solid #b9e88a;border-radius:12px;padding:12px;font-weight:800;color:#1d3a00}
   .payment-amount b{font-size:24px}
   .payment-amount span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#49613a}
+  .google-signin{margin-top:16px;text-align:center}
+  .google-signin[hidden]{display:none}
+  .google-signin-btn{display:flex;justify-content:center;min-height:44px}
+  .google-signed{display:none;margin-top:9px;color:#1d5c00;font-size:13px;font-weight:800;line-height:1.4}
+  .google-signed.show{display:block}
+  .email-divider{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:#7a8772;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .email-divider::before,.email-divider::after{content:"";flex:1;height:1px;background:#dbe6d2}
   .email-field{margin-top:16px;text-align:left}
   .email-field label{display:block;font-size:13px;font-weight:900;color:#173000;margin-bottom:7px}
   .email-field input{width:100%;min-height:52px;border:1.5px solid #cfdcc6;border-radius:12px;background:#fff;color:#111;padding:13px 14px;font:inherit;font-size:16px;outline:none}
@@ -193,8 +200,18 @@
   .pay-btn:active{transform:scale(.98)}
   .pay-btn:disabled{opacity:.65;cursor:wait;transform:none}
   .payment-note{font-size:12.5px !important;color:#66745e !important;font-weight:600}
-  .payment-status{display:none;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:12px;border-radius:12px;background:#fff7f7;border:1px solid #f0caca;color:#7a1d1d;font-size:14px;font-weight:800;line-height:1.35}
+  .payment-status{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px 12px;border-radius:12px;background:#fff7f7;border:1px solid #f0caca;color:#7a1d1d;font-size:14px;font-weight:800;line-height:1.35;text-align:center}
   .payment-status.show{display:flex}
+  .status-main{display:flex;align-items:center;justify-content:center;gap:10px}
+  .connecting-area{display:none;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+  .payment-status.connecting .connecting-area{display:flex}
+  .connecting-text{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#7a1d1d}
+  .connecting-shape{width:36px;height:36px;background:#58b400;transition:clip-path .32s ease,border-radius .32s ease,transform .32s ease}
+  .connecting-shape.shape-square{border-radius:5px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .connecting-shape.shape-triangle{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .connecting-shape.shape-circle{border-radius:50%;clip-path:circle(50% at 50% 50%)}
+  .connecting-shape.shape-star{border-radius:0;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);animation:shapePulse .55s ease-in-out infinite alternate}
+  @keyframes shapePulse{from{transform:scale(1)}to{transform:scale(1.14)}}
   .payment-status.success{background:#efffdf;border-color:#a9df7d;color:#1d5c00}
   .status-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#e53935;box-shadow:0 0 0 4px rgba(229,57,53,.14)}
   .status-dot.waiting{animation:statusBlink .75s ease-in-out infinite alternate}
@@ -412,7 +429,19 @@
         </div>
         <div class="payment-amount">Valor escolhido<br><b data-selected-amount>R$ 3,00</b><span>Ajuda voluntária, sem mensalidade</span></div>
 
-        <div class="payment-status" id="paymentStatus" aria-live="polite"><span class="status-dot waiting" aria-hidden="true"></span><span id="paymentStatusText">Aguardando pagamento...</span></div>
+        <div class="payment-status" id="paymentStatus" aria-live="polite">
+          <div class="status-main"><span class="status-dot waiting" aria-hidden="true"></span><span id="paymentStatusText">Aguardando pagamento...</span></div>
+          <div class="connecting-area" aria-hidden="true">
+            <div class="connecting-text">Conectando...</div>
+            <div class="connecting-shape shape-square" id="connectingShape"></div>
+          </div>
+        </div>
+
+        <div class="google-signin" id="googleSignIn" hidden>
+          <div class="google-signin-btn" id="googleSignInButton"></div>
+          <p class="google-signed" id="googleSignedText" aria-live="polite"></p>
+          <div class="email-divider" aria-hidden="true">ou digite seu e-mail</div>
+        </div>
 
         <div class="email-field">
           <label for="contributorEmail">Seu e-mail</label>
@@ -509,6 +538,7 @@
       // Escolher o valor não mostra o status. A bolinha vermelha
       // piscando só aparece quando a pessoa clicar no botão de pagar.
       hidePaymentStatus();
+      aquecerServidorPagamento();
     });
   }
   setSelectedAmount(3);
@@ -525,13 +555,31 @@
   // e devolve { checkout_url: 'https://...' } para esta página abrir.
   // ============================================================
   var PAGAMENTO_ENDPOINT='https://script.google.com/macros/s/AKfycbwBKf9J6Mc3NJ7Er2752vK7HSLluL4gcnoSKmV9PaLGp62Lx4JNxyjAcFerLm0n5IDb/exec';
+  // ============================================================
+  // BOTÃO "CONTINUAR COM GOOGLE"
+  // Cole aqui o Client ID criado no Google Cloud (ele é público,
+  // termina em .apps.googleusercontent.com). Não é chave secreta.
+  // Com o Client ID preenchido, o botão aparece acima do campo
+  // de e-mail e preenche o e-mail da conta Google escolhida.
+  // ============================================================
+  var GOOGLE_CLIENT_ID='1042456285039-je9gukih81f95j92491m7lecg42bjv4m.apps.googleusercontent.com';
   var emailInput=document.getElementById('contributorEmail');
   var payBtn=document.getElementById('pagarBtn');
   var paymentStatus=document.getElementById('paymentStatus');
   var paymentStatusText=document.getElementById('paymentStatusText');
+  var connectingShape=document.getElementById('connectingShape');
+  var connectingTimers=[];
+  var ultimoAquecimento=0;
+
+  function pararAnimacaoConectando(){
+    for(var i=0;i<connectingTimers.length;i++) clearTimeout(connectingTimers[i]);
+    connectingTimers=[];
+    if(paymentStatus) paymentStatus.classList.remove('connecting');
+  }
 
   function showPaymentStatus(text,success){
     if(!paymentStatus || !paymentStatusText) return;
+    if(success) pararAnimacaoConectando();
     paymentStatusText.textContent=text;
     paymentStatus.classList.add('show');
     paymentStatus.classList.toggle('success',!!success);
@@ -539,12 +587,106 @@
 
   function hidePaymentStatus(){
     if(!paymentStatus) return;
+    pararAnimacaoConectando();
     paymentStatus.classList.remove('show');
     paymentStatus.classList.remove('success');
   }
 
+  // Quadrado -> triângulo -> bola -> estrela.
+  // A animação roda ao mesmo tempo em que o pagamento é criado,
+  // sem segurar a conexão: quando chega na estrela e o endereço
+  // do banco já voltou, entra direto. Se o banco demorar um pouco
+  // mais, a estrela fica pulsando até abrir.
+  function iniciarAnimacaoConectando(){
+    pararAnimacaoConectando();
+    if(paymentStatus) paymentStatus.classList.add('connecting');
+    function trocarForma(classe){
+      if(connectingShape) connectingShape.className='connecting-shape '+classe;
+    }
+    trocarForma('shape-square');
+    connectingTimers.push(setTimeout(function(){ trocarForma('shape-triangle'); },400));
+    connectingTimers.push(setTimeout(function(){ trocarForma('shape-circle'); },800));
+    connectingTimers.push(setTimeout(function(){ trocarForma('shape-star'); },1200));
+    return new Promise(function(resolve){ setTimeout(resolve,1500); });
+  }
+
+  // Acorda o Apps Script antes do clique em pagar, para ele já
+  // estar pronto e abrir o banco mais rápido.
+  function aquecerServidorPagamento(){
+    if(!PAGAMENTO_ENDPOINT) return;
+    var agora=Date.now();
+    if(agora-ultimoAquecimento<60000) return;
+    ultimoAquecimento=agora;
+    try{
+      fetch(PAGAMENTO_ENDPOINT,{method:'GET',mode:'no-cors',cache:'no-store'}).catch(function(){});
+    }catch(e){}
+  }
+
   function validEmail(email){
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function decodificarTokenGoogle(token){
+    try{
+      var parte=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      while(parte.length%4) parte+='=';
+      var json=decodeURIComponent(atob(parte).split('').map(function(c){
+        return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      return JSON.parse(json);
+    }catch(e){ return null; }
+  }
+
+  function aoEntrarComGoogle(resposta){
+    var dados=resposta && resposta.credential ? decodificarTokenGoogle(resposta.credential) : null;
+    if(!dados || !dados.email) return;
+    if(emailInput){
+      emailInput.value=dados.email;
+      emailInput.dispatchEvent(new Event('input',{bubbles:true}));
+      emailInput.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    var texto=document.getElementById('googleSignedText');
+    if(texto){
+      texto.textContent='Conta Google conectada: '+(dados.name ? dados.name+' ('+dados.email+')' : dados.email)+'. E-mail preenchido automaticamente. Agora é só clicar em ajudar.';
+      texto.classList.add('show');
+    }
+    aquecerServidorPagamento();
+  }
+
+  function iniciarBotaoGoogle(){
+    var area=document.getElementById('googleSignIn');
+    var botao=document.getElementById('googleSignInButton');
+    if(!GOOGLE_CLIENT_ID || !area || !botao || !window.google || !google.accounts || !google.accounts.id) return;
+    area.hidden=false;
+    google.accounts.id.initialize({
+      client_id:GOOGLE_CLIENT_ID,
+      callback:aoEntrarComGoogle,
+      auto_select:false,
+      cancel_on_tap_outside:true
+    });
+    google.accounts.id.renderButton(botao,{
+      type:'standard',
+      theme:'outline',
+      size:'large',
+      text:'continue_with',
+      shape:'pill',
+      logo_alignment:'left',
+      locale:'pt-BR',
+      width:Math.min(360,Math.max(240,area.clientWidth || 320))
+    });
+  }
+
+  if(GOOGLE_CLIENT_ID){
+    var scriptGoogle=document.createElement('script');
+    scriptGoogle.src='https://accounts.google.com/gsi/client';
+    scriptGoogle.async=true;
+    scriptGoogle.defer=true;
+    scriptGoogle.onload=iniciarBotaoGoogle;
+    document.head.appendChild(scriptGoogle);
+  }
+
+  if(emailInput){
+    emailInput.addEventListener('focus',aquecerServidorPagamento);
   }
 
   if(payBtn){
@@ -565,12 +707,8 @@
       if(paymentStatus && paymentStatus.scrollIntoView){
         paymentStatus.scrollIntoView({behavior:'smooth',block:'center'});
       }
-      // Espera 2 segundos com a bolinha vermelha piscando na tela
-      // para a pessoa ver o campo de status antes de abrir o pagamento.
-      // Depois de pagar e voltar, esse mesmo campo fica verde com a
-      // confirmação real do pagamento.
-      setTimeout(function(){
-      fetch(PAGAMENTO_ENDPOINT,{
+      var animacaoConectando=iniciarAnimacaoConectando();
+      var criarPagamento=fetch(PAGAMENTO_ENDPOINT,{
         method:'POST',
         headers:{'Content-Type':'text/plain;charset=utf-8'}, // Apps Script: text/plain evita o bloqueio de CORS
         body:JSON.stringify({
@@ -583,13 +721,16 @@
         return response.json();
       }).then(function(data){
         var checkoutUrl=data.checkout_url || data.init_point || data.url;
-        if(!checkoutUrl) throw new Error('Pagamento sem endereço');
-        window.location.href=checkoutUrl;
-      }).catch(function(){
-        payBtn.disabled=false;
-        showPaymentStatus('Não foi possível abrir o pagamento agora. Tente novamente em instantes.',false);
+        if(!checkoutUrl) throw new Error(data.erro || 'Pagamento sem endereço');
+        return checkoutUrl;
       });
-      },2000);
+      Promise.all([criarPagamento,animacaoConectando]).then(function(resultados){
+        window.location.href=resultados[0];
+      }).catch(function(erro){
+        pararAnimacaoConectando();
+        payBtn.disabled=false;
+        showPaymentStatus((erro && erro.message && erro.message!=='Falha ao criar pagamento' && erro.message!=='Pagamento sem endereço') ? erro.message : 'Não foi possível abrir o pagamento agora. Tente novamente em instantes.',false);
+      });
     });
   }
 
