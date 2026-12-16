@@ -187,7 +187,8 @@
   .login-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#1d4d00 0%,#0a1f00 55%,#061400 100%)}
   .login-gate[hidden]{display:none}
   .login-card{width:min(420px,100%);background:#fff;border-radius:28px;padding:34px 26px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .login-logo{display:inline-flex;align-items:center;gap:8px;background:#0e2000;color:#b6ff4d;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;letter-spacing:.02em}
+  .login-logo{display:flex;align-items:center;justify-content:center;margin:0 auto;border-radius:18px;padding:1px 8px;width:fit-content;max-width:100%}
+  .login-logo img{display:block;width:150px;max-width:60vw;height:auto}
   .login-card h1{margin:20px 0 10px;font-size:30px;line-height:1.12;color:#102400}
   .login-card p{margin:0 auto 22px;color:#4c5b43;font-size:15.5px;line-height:1.55;font-weight:600;max-width:330px}
   .login-google-btn{display:flex;justify-content:center;min-height:44px}
@@ -228,6 +229,9 @@
   .connecting-shape.shape-star{border-radius:0;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%);animation:shapePulse .55s ease-in-out infinite alternate}
   @keyframes shapePulse{from{transform:scale(1)}to{transform:scale(1.14)}}
   .payment-status.success{background:#efffdf;border-color:#a9df7d;color:#1d5c00}
+  .cadastro-aviso{display:none;margin-top:12px;padding:13px 14px;border-radius:12px;background:#fff8e1;border:1px solid #f0d48a;color:#6b4e00;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center}
+  .cadastro-aviso.show{display:block}
+  .cadastro-aviso.ok{background:#efffdf;border-color:#a9df7d;color:#1d5c00}
   .status-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:#e53935;box-shadow:0 0 0 4px rgba(229,57,53,.14)}
   .status-dot.waiting{animation:statusBlink .75s ease-in-out infinite alternate}
   .payment-status.success .status-dot{background:#2e9e00;box-shadow:0 0 0 4px rgba(46,158,0,.14);animation:none}
@@ -268,15 +272,70 @@
      e depois aparece a tela normal, sem precisar digitar e-mail. -->
 <section class="login-gate" id="loginGate" aria-label="Entrar no Zupi">
   <div class="login-card">
-    <img src="Zupi_Logo_Sem_Fundo.png" alt="Zope" style="display: block; margin: 0 auto; width: 100px; height: 100px; object-fit: cover; border-radius: 16px;">
-   
-    <h1>Importente</h1>
-    
-    <p style="font-size: 13px;">Entre com o mesmo Email cadastrada no Zupi.<br><strong style="font-size: 12px;">Assim saberemos quais os úsurios que estão nos ajudando</strong></p>
-          
+    <div class="login-logo">
+      <img src="Zupi_Logo_Sem_Fundo.png" alt="Zupi">   
+    </div>
+    <h1 style="color:#157a05;">Importante</h1>
+    <p style="font-size:12px;">Entre com a mesma conta cadastrada no Zupi.</p>
     <div class="login-google-btn" id="googleGateButton"></div>
-    <small class="login-small"><strong style="color: #299e15;">A ajuda é 100% voluntária.</strong><br>
-      Entrar com o Google serve só para identificar quem está contribuindo com a comunidade de motoristas de aplicativos que usam o <strong style="color: #299e15;">Zupi</strong>.</small>
+    <small class="login-small"><strong style="color:#157a05;">A ajuda é 100% voluntária.</strong><br> Entrar com o Google serve só para identificar quem está contribuindo com a comunidade de motoristas de aplicativos.</small>
+    
+    
+<div style="
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    background: rgba(22, 163, 74, 0.06);
+    border: 1px solid rgba(22, 163, 74, 0.20);
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+        color: #16A34A;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+    ">
+        <span style="font-size: 19px; line-height: 1;">🤝</span>
+        <span>Ajude o Zupi a evoluir!</span>
+    </div>
+
+    <div style="
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding-left: 2px;
+    ">
+
+        <div style="display:flex; align-items:flex-start; gap:8px; color:#16A34A; font-size:11px; line-height:1.5;">
+            <span>✓</span>
+            <span>O aplicativo não possui mensalidade.</span>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:8px; color:#16A34A; font-size:11px; line-height:1.5;">
+            <span>✓</span>
+            <span>Nenhum plano ou assinatura é necessário.</span>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:8px; color:#16A34A; font-size:11px; line-height:1.5;">
+            <span>✓</span>
+            <span>A contribuição é livre e totalmente opcional.</span>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:8px; color:#16A34A; font-size:11px; line-height:1.5;">
+            <span>✓</span>
+            <span>Você decide se deseja ajudar e quando contribuir.</span>
+        </div>
+
+    </div>
+</div>
+
   </div>
 </section>
 <noscript><style>.login-gate{display:none}body.gate-open{overflow:auto}</style></noscript>
@@ -423,11 +482,11 @@
       <div>
         <span class="kicker">Como ajudar</span>
         <h2>Leva menos de<br><em>1 minuto</em></h2>
-        <p class="section-intro">Escolha de R$ 1,00 a R$ 15,00 no painel, informe seu e-mail e toque no botão de pagamento. Você acabou de investir no futuro do Zupi.</p>
+        <p class="section-intro">Entre com a mesma conta cadastrada no Zupi, escolha de R$ 1,00 a R$ 15,00 no painel e toque no botão de pagamento. Você acabou de investir no futuro do Zupi.</p>
 
         <ol class="steps">
           <li><b class="num2">1</b><div><h4>Escolha o valor</h4><p>Toque em um dos botões de R$ 1,00 até R$ 15,00. O valor sugerido deste mês, R$ 3,00, já vem selecionado.</p></div></li>
-          <li><b class="num2">2</b><div><h4>Informe seu e-mail</h4><p>É para confirmarmos qual usuário está contribuindo com a comunidade de motoristas de aplicativos.</p></div></li>
+          <li><b class="num2">2</b><div><h4>Entre com o Google</h4><p>Use a mesma conta cadastrada no Zupi. O e-mail fica salvo automaticamente, sem precisar digitar.</p></div></li>
           <li><b class="num2">3</b><div><h4>Toque no botão e pague</h4><p>Você será direcionado ao ambiente seguro de pagamento para concluir o valor escolhido e depois voltar para esta página. Não precisa ter conta: dá para pagar como convidado, por Pix ou cartão.</p></div></li>
         </ol>
 
@@ -470,6 +529,8 @@
           </div>
         </div>
 
+        <div class="cadastro-aviso" id="cadastroAviso" aria-live="polite"></div>
+
         <div class="connected-account" id="connectedAccount">
           <b id="connectedAccountText">Conta Google conectada</b>
           <span>E-mail salvo automaticamente. É só escolher o valor e ajudar.</span>
@@ -502,7 +563,7 @@
       <div class="faq-list">
         <details><summary>Eu sou obrigado a pagar R$ 3,00?</summary><p>Não, de jeito nenhum. A ajuda é totalmente voluntária. O Zupi continua disponível para você usar mesmo sem contribuir. Só ajuda quem pode e quer ver o app crescer.</p></details>
         <details><summary>Posso ajudar com outro valor?</summary><p>Pode. No painel você escolhe qualquer valor de R$ 1,00 a R$ 15,00. R$ 3,00 é apenas a sugestão deste mês.</p></details>
-        <details><summary>Por que preciso informar meu e-mail?</summary><p>Para confirmarmos qual usuário está contribuindo com a comunidade de motoristas de aplicativos e registrarmos a ajuda corretamente.</p></details>
+        <details><summary>Por que preciso entrar com o Google?</summary><p>Para confirmarmos qual usuário está contribuindo com a comunidade de motoristas de aplicativos e registrarmos a ajuda corretamente. Use a mesma conta cadastrada no Zupi.</p></details>
         <details><summary>É seguro pagar pelo botão?</summary><p>Sim. O botão direciona você ao ambiente seguro de pagamento, onde você confere o valor e os dados antes de confirmar. Não precisa ter conta nem criar cadastro: dá para pagar como convidado, por Pix ou cartão. Nunca confirme sem revisar.</p></details>
         <details><summary>Preciso ajudar todo mês?</summary><p>Não. “Este Mês” é só a sugestão para este mês. Não é assinatura, não gera cobrança recorrente e nada é cobrado automaticamente. Só ajuda de novo se você quiser, manualmente.</p></details>
         <details><summary>Como mais posso ajudar sem dinheiro?</summary><p>Usando o Zupi, indicando para amigos e contando para outras pessoas. Divulgação de quem gosta de verdade vale tanto quanto dinheiro para um app que está crescendo.</p></details>
@@ -594,6 +655,11 @@
   // e devolve { checkout_url: 'https://...' } para esta página abrir.
   // ============================================================
   var PAGAMENTO_ENDPOINT='https://script.google.com/macros/s/AKfycbwBKf9J6Mc3NJ7Er2752vK7HSLluL4gcnoSKmV9PaLGp62Lx4JNxyjAcFerLm0n5IDb/exec';
+  // Planilha de cadastros do Zupi: depois da confirmação real do
+  // pagamento, o site envia e-mail + valor para registrar na
+  // coluna M (valores separados por vírgula) e somar na coluna N,
+  // na mesma linha do e-mail da coluna C, a partir da linha 19.
+  var CADASTROS_ENDPOINT='https://script.google.com/macros/s/AKfycbxc4lrsNF5WOwQwUw-u5eMOKqFQTbnuNjVHpcMvYi7CxQRNAxKTPKBQMx4_Crs7yjkiPg/exec';
   // ============================================================
   // BOTÃO "CONTINUAR COM GOOGLE"
   // Cole aqui o Client ID criado no Google Cloud (ele é público,
@@ -659,6 +725,66 @@
     try{
       fetch(PAGAMENTO_ENDPOINT,{method:'GET',mode:'no-cors',cache:'no-store'}).catch(function(){});
     }catch(e){}
+  }
+
+  function mostrarAvisoCadastro(texto,ok){
+    var aviso=document.getElementById('cadastroAviso');
+    if(!aviso) return;
+    aviso.textContent=texto;
+    aviso.classList.add('show');
+    aviso.classList.toggle('ok',!!ok);
+  }
+
+  // Só registra depois da confirmação real do pagamento.
+  // Se o e-mail não estiver na lista do Zupi, avisa abaixo do
+  // status. A trava no aparelho + a trava no Apps Script evitam
+  // registrar o mesmo pagamento duas vezes ao atualizar a página.
+  function registrarContribuicaoNaPlanilha(contributionId,dadosStatus){
+    if(!CADASTROS_ENDPOINT || !contributionId) return;
+    var chaveTrava='zupi_contribuicao_planilha_'+contributionId;
+    try{
+      if(localStorage.getItem(chaveTrava)) return;
+    }catch(e){}
+
+    var pendente=null;
+    try{
+      pendente=JSON.parse(localStorage.getItem('zupi_pagamento_pendente') || 'null');
+    }catch(e){}
+    if(pendente && pendente.contribution_id!==contributionId) pendente=null;
+
+    var email='';
+    var valor=0;
+    if(pendente){
+      email=String(pendente.email || '').trim();
+      valor=Number(pendente.amount);
+    }
+    if(!email && dadosStatus && dadosStatus.email) email=String(dadosStatus.email).trim();
+    if(!valor && dadosStatus && dadosStatus.amount) valor=Number(dadosStatus.amount);
+    if(!email){
+      try{ email=localStorage.getItem('zupi_google_email') || ''; }catch(e){}
+    }
+    if(!validEmail(email) || !valor) return;
+
+    fetch(CADASTROS_ENDPOINT,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        acao:'registrar_contribuicao_zupi',
+        email:email,
+        valor:valor,
+        contribution_id:contributionId
+      })
+    }).then(function(response){
+      return response.ok ? response.json() : null;
+    }).then(function(data){
+      if(!data || data.ok!==true) return;
+      try{ localStorage.setItem(chaveTrava,'1'); }catch(e){}
+      if(data.encontrado===false){
+        mostrarAvisoCadastro('Não identificamos o seu e-mail na lista do Zupi, mas agradecemos a sua contribuição. Caso queira, envie o comprovante para mostrar quem contribuiu e a equipe saber o seu esforço.',false);
+      }else if(data.registrado===true || data.ja_registrado===true){
+        mostrarAvisoCadastro('Sua contribuição foi registrada na sua conta do Zupi. Muito obrigado!',true);
+      }
+    }).catch(function(){});
   }
 
   function validEmail(email){
@@ -831,6 +957,15 @@
         if(!response.ok) throw new Error('Falha ao criar pagamento');
         return response.json();
       }).then(function(data){
+        if(data.contribution_id){
+          try{
+            localStorage.setItem('zupi_pagamento_pendente',JSON.stringify({
+              contribution_id:data.contribution_id,
+              email:email,
+              amount:selectedAmount
+            }));
+          }catch(e){}
+        }
         var checkoutUrl=data.checkout_url || data.init_point || data.url;
         if(!checkoutUrl) throw new Error(data.erro || 'Pagamento sem endereço');
         return checkoutUrl;
@@ -863,6 +998,7 @@
         .then(function(data){
           if(data && (data.status==='approved' || data.status==='aprovado' || data.paid===true)){
             showPaymentStatus('Pagamento concluído. Muito obrigado pela ajuda!',true);
+            registrarContribuicaoNaPlanilha(contributionId,data);
             return;
           }
           if(data && (data.status==='rejected' || data.status==='cancelled' || data.status==='cancelado')){
