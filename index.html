@@ -183,6 +183,21 @@
   .payment-amount{margin-top:4px;background:#f0ffe0;border:1px solid #b9e88a;border-radius:12px;padding:12px;font-weight:800;color:#1d3a00}
   .payment-amount b{font-size:24px}
   .payment-amount span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#49613a}
+  body.gate-open{overflow:hidden}
+  .login-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#1d4d00 0%,#0a1f00 55%,#061400 100%)}
+  .login-gate[hidden]{display:none}
+  .login-card{width:min(420px,100%);background:#fff;border-radius:28px;padding:34px 26px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .login-logo{display:inline-flex;align-items:center;gap:8px;background:#0e2000;color:#b6ff4d;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15px;letter-spacing:.02em}
+  .login-card h1{margin:20px 0 10px;font-size:30px;line-height:1.12;color:#102400}
+  .login-card p{margin:0 auto 22px;color:#4c5b43;font-size:15.5px;line-height:1.55;font-weight:600;max-width:330px}
+  .login-google-btn{display:flex;justify-content:center;min-height:44px}
+  .login-guest{margin-top:16px;background:none;border:0;color:#2e7d00;font:inherit;font-size:14.5px;font-weight:900;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+  .login-small{display:block;margin-top:14px;color:#7a8772;font-size:12.5px;line-height:1.45;font-weight:600}
+  .connected-account{display:none;margin-top:16px;background:#efffdf;border:1px solid #a9df7d;border-radius:14px;padding:13px 14px;text-align:left}
+  .connected-account.show{display:block}
+  .connected-account b{display:block;color:#1d5c00;font-size:14px;line-height:1.4;word-break:break-word}
+  .connected-account span{display:block;margin-top:3px;color:#4c5b43;font-size:12.5px;font-weight:700;line-height:1.4}
+  .connected-account button{margin-top:9px;background:none;border:0;padding:0;color:#2e7d00;font:inherit;font-size:13px;font-weight:900;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .google-signin{margin-top:16px;text-align:center}
   .google-signin[hidden]{display:none}
   .google-signin-btn{display:flex;justify-content:center;min-height:44px}
@@ -246,7 +261,25 @@
   .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:20px}
 </style>
 </head>
-<body>
+<body class="gate-open">
+
+<!-- TELA DE ENTRADA: aparece primeiro ao abrir o site.
+     A pessoa entra com o Google, o e-mail fica salvo no aparelho
+     e depois aparece a tela normal, sem precisar digitar e-mail. -->
+<section class="login-gate" id="loginGate" aria-label="Entrar no Zupi">
+  <div class="login-card">
+    <img src="Zupi_Logo_Sem_Fundo.png" alt="Zope" style="display: block; margin: 0 auto; width: 100px; height: 100px; object-fit: cover; border-radius: 16px;">
+   
+    <h1>Importente</h1>
+    
+    <p style="font-size: 13px;">Entre com o mesmo Email cadastrada no Zupi.<br><strong style="font-size: 12px;">Assim saberemos quais os úsurios que estão nos ajudando</strong></p>
+          
+    <div class="login-google-btn" id="googleGateButton"></div>
+    <small class="login-small"><strong style="color: #299e15;">A ajuda é 100% voluntária.</strong><br>
+      Entrar com o Google serve só para identificar quem está contribuindo com a comunidade de motoristas de aplicativos que usam o <strong style="color: #299e15;">Zupi</strong>.</small>
+  </div>
+</section>
+<noscript><style>.login-gate{display:none}body.gate-open{overflow:auto}</style></noscript>
 
 <header class="nav">
   <div class="nav-inner">
@@ -437,13 +470,19 @@
           </div>
         </div>
 
+        <div class="connected-account" id="connectedAccount">
+          <b id="connectedAccountText">Conta Google conectada</b>
+          <span>E-mail salvo automaticamente. É só escolher o valor e ajudar.</span>
+          <button type="button" id="changeAccountBtn">Trocar de conta</button>
+        </div>
+
         <div class="google-signin" id="googleSignIn" hidden>
           <div class="google-signin-btn" id="googleSignInButton"></div>
           <p class="google-signed" id="googleSignedText" aria-live="polite"></p>
           <div class="email-divider" aria-hidden="true">ou digite seu e-mail</div>
         </div>
 
-        <div class="email-field">
+        <div class="email-field" id="emailField">
           <label for="contributorEmail">Seu e-mail</label>
           <input id="contributorEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" />
           <small>Para confirmarmos qual usuário está contribuindo com a comunidade de motoristas de aplicativos.</small>
@@ -637,34 +676,56 @@
     }catch(e){ return null; }
   }
 
-  function aoEntrarComGoogle(resposta){
-    var dados=resposta && resposta.credential ? decodificarTokenGoogle(resposta.credential) : null;
-    if(!dados || !dados.email) return;
+  var loginGate=document.getElementById('loginGate');
+
+  function fecharTelaEntrada(){
+    if(loginGate) loginGate.hidden=true;
+    document.body.classList.remove('gate-open');
+  }
+
+  function abrirTelaEntrada(){
+    if(loginGate) loginGate.hidden=false;
+    document.body.classList.add('gate-open');
+    window.scrollTo(0,0);
+  }
+
+  function aplicarContaGoogle(nome,email){
     if(emailInput){
-      emailInput.value=dados.email;
+      emailInput.value=email;
       emailInput.dispatchEvent(new Event('input',{bubbles:true}));
       emailInput.dispatchEvent(new Event('change',{bubbles:true}));
     }
-    var texto=document.getElementById('googleSignedText');
-    if(texto){
-      texto.textContent='Conta Google conectada: '+(dados.name ? dados.name+' ('+dados.email+')' : dados.email)+'. E-mail preenchido automaticamente. Agora é só clicar em ajudar.';
-      texto.classList.add('show');
-    }
+    var area=document.getElementById('googleSignIn');
+    var campoEmail=document.getElementById('emailField');
+    var conta=document.getElementById('connectedAccount');
+    var textoConta=document.getElementById('connectedAccountText');
+    if(area) area.hidden=true;
+    if(campoEmail) campoEmail.style.display='none';
+    if(textoConta) textoConta.textContent='Conta Google conectada: '+(nome ? nome+' ('+email+')' : email);
+    if(conta) conta.classList.add('show');
+    fecharTelaEntrada();
     aquecerServidorPagamento();
   }
 
+  function aoEntrarComGoogle(resposta){
+    var dados=resposta && resposta.credential ? decodificarTokenGoogle(resposta.credential) : null;
+    if(!dados || !dados.email) return;
+    try{
+      localStorage.setItem('zupi_google_email',dados.email);
+      localStorage.setItem('zupi_google_nome',dados.name || '');
+    }catch(e){}
+    aplicarContaGoogle(dados.name || '',dados.email);
+  }
+
   function iniciarBotaoGoogle(){
-    var area=document.getElementById('googleSignIn');
-    var botao=document.getElementById('googleSignInButton');
-    if(!GOOGLE_CLIENT_ID || !area || !botao || !window.google || !google.accounts || !google.accounts.id) return;
-    area.hidden=false;
+    if(!GOOGLE_CLIENT_ID || !window.google || !google.accounts || !google.accounts.id) return;
     google.accounts.id.initialize({
       client_id:GOOGLE_CLIENT_ID,
       callback:aoEntrarComGoogle,
       auto_select:false,
       cancel_on_tap_outside:true
     });
-    google.accounts.id.renderButton(botao,{
+    var opcoesBotao={
       type:'standard',
       theme:'outline',
       size:'large',
@@ -672,7 +733,57 @@
       shape:'pill',
       logo_alignment:'left',
       locale:'pt-BR',
-      width:Math.min(360,Math.max(240,area.clientWidth || 320))
+      width:320
+    };
+    var botaoEntrada=document.getElementById('googleGateButton');
+    if(botaoEntrada) google.accounts.id.renderButton(botaoEntrada,opcoesBotao);
+    var area=document.getElementById('googleSignIn');
+    var botao=document.getElementById('googleSignInButton');
+    var jaConectado=false;
+    try{ jaConectado=!!localStorage.getItem('zupi_google_email'); }catch(e){}
+    if(area && botao && !jaConectado){
+      area.hidden=false;
+      google.accounts.id.renderButton(botao,opcoesBotao);
+    }
+  }
+
+  // Ao abrir: se já entrou antes, vai direto para a tela normal
+  // com o e-mail salvo. Se voltou do pagamento, também não mostra
+  // a tela de entrada. Senão, a tela de entrada aparece primeiro.
+  (function inicializarEntrada(){
+    var params=new URLSearchParams(window.location.search);
+    if(params.get('contribution_id') || params.get('contribuicao')){
+      fecharTelaEntrada();
+      return;
+    }
+    var emailSalvo='';
+    var nomeSalvo='';
+    try{
+      emailSalvo=localStorage.getItem('zupi_google_email') || '';
+      nomeSalvo=localStorage.getItem('zupi_google_nome') || '';
+    }catch(e){}
+    if(emailSalvo){
+      aplicarContaGoogle(nomeSalvo,emailSalvo);
+      return;
+    }
+    abrirTelaEntrada();
+  })();
+
+  var changeAccountBtn=document.getElementById('changeAccountBtn');
+  if(changeAccountBtn){
+    changeAccountBtn.addEventListener('click',function(){
+      try{
+        localStorage.removeItem('zupi_google_email');
+        localStorage.removeItem('zupi_google_nome');
+      }catch(e){}
+      if(emailInput) emailInput.value='';
+      var conta=document.getElementById('connectedAccount');
+      var campoEmail=document.getElementById('emailField');
+      var area=document.getElementById('googleSignIn');
+      if(conta) conta.classList.remove('show');
+      if(campoEmail) campoEmail.style.display='';
+      if(area) area.hidden=false;
+      abrirTelaEntrada();
     });
   }
 
