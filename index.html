@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -16,7 +17,8 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#1d4d
 body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}
 .login-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#1d4d00,#0a1f00 55%,#061400)}
 .login-gate[hidden]{display:none}.login-card{width:min(420px,100%);background:#fff;color:#102400;border-radius:28px;padding:32px 26px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.login-logo{display:flex;justify-content:center;margin:0 auto 18px}.login-logo img{width:150px;max-width:62vw;height:auto}
+.login-logo{display:flex;justify-content:center;margin:0 auto 18px}
+.login-logo img{width:80px;max-width:62vw;height:auto}
 .login-card h1{margin:0 0 10px;font-family:Archivo,sans-serif;font-size:30px;line-height:1.12;letter-spacing:-.02em}
 .login-card p{margin:0 auto 22px;max-width:330px;color:#4c5b43;font-size:15.5px;line-height:1.55;font-weight:700}
 .login-google-btn{display:flex;justify-content:center;min-height:44px}.login-small{display:block;margin-top:18px;color:#66745e;font-size:12.5px;line-height:1.5;font-weight:700}.login-small strong{color:#157a05}
@@ -26,10 +28,10 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
 .payment-card h1{margin:0;text-align:center;font-family:Archivo,sans-serif;font-size:30px;line-height:1.1;letter-spacing:-.03em}
 .subtitle{margin:9px auto 20px;max-width:360px;text-align:center;color:#5f6d58;font-size:15px;line-height:1.5;font-weight:700}
 .amount-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.amount-btn{min-height:48px;border:1.5px solid #d8e6cf;background:#f7fbf3;color:#173000;border-radius:12px;padding:8px 2px;font-size:12px;font-weight:900;cursor:pointer}
+.amount-btn{min-height:48px;border:1.5px solid #d8e6cf;background:#f7fbf3;color:#173000;border-radius:5px 25px 5px 25px;padding:8px 2px;font-size:12px;font-weight:900;cursor:pointer}
 .amount-btn.selected{background:#8dff2e;border-color:#3f9d00;color:#0b1800}.amount-btn:disabled{opacity:.62;cursor:wait}
 .amount-btn:focus-visible,.pay-btn:focus-visible,.whatsapp-btn:focus-visible,.help-btn:focus-visible,.email-field input:focus-visible{outline:3px solid rgba(88,180,0,.35);outline-offset:2px}
-.account-area{margin-top:16px}.connected-account{display:none;background:#efffdf;border:1px solid #a9df7d;border-radius:14px;padding:13px 14px}.connected-account.show{display:block}
+.account-area{margin-top:16px}.connected-account{display:none;background:#efffdf;border:1px solid #a9df7d;border-radius:50px;padding:13px 14px}.connected-account.show{display:block}
 .connected-account small{display:block;color:#4c6b3c;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .connected-account b{display:block;margin-top:4px;color:#1d5c00;font-size:14.5px;line-height:1.4;word-break:break-word}
 .change-account{margin-top:8px;padding:0;border:0;background:none;color:#2e7d00;font-size:13px;font-weight:900;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -64,17 +66,36 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
 </style>
 </head>
 <body class="gate-open">
+  
 <section class="login-gate" id="loginGate" aria-label="Entrar no Zupi">
   <div class="login-card">
-    <div class="login-logo"><img src="Zupi_Logo_Sem_Fundo.png" alt="Zupi"></div>
-    <h1>Ajude o Zupi a evoluir</h1>
-    <p>Entre com a mesma conta cadastrada no Zupi.</p>
+    <div class="login-logo">
+    <img src="Zupi_Logo_Sem_Fundo.png" alt="Zupi"></div>
+    <h1>Ajude o Zupi a Evoluir</h1>
+    <p style="font-size:12px;">
+      Entre com a mesma conta cadastrada no Zupi.</p>
+    
     <div class="login-google-btn" id="googleGateButton"></div>
-    <small class="login-small"><strong>Ajuda 100% voluntária.</strong><br>Sem mensalidade, assinatura ou cobrança automática.</small>
+    
+    <p style="font-size:9px; padding-bottom:20px;">
+      Por favor, utilize o mesmo <strong>Email</strong> para conseguirmos identificar quem está ajudando o Zupi.</p>
+    <small style="font-size:20px; color:#22b322; padding-bottom:50px;" ><strong>
+      Ajuda 100% voluntária</strong></small><br>
+    <small style="font-size:13px;"><strong>
+      • Sem mensalidade • assinatura • cobrança automática</strong></small>
+   
+<div style="max-width:520px;margin:20px auto;padding:22px;background:#ffffff;border:1px solid #dfe7e2;border-top:5px solid #00a651;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.10);text-align:center;font-family:Arial,sans-serif;box-sizing:border-box;">
+  <p style="margin:0;font-size:16px;line-height:1.6;color:#46554d;">
+    Com apenas <strong style="color:#00a651;">R$ 1,00 ou R$ 2,00 por mês</strong>, você fortalece um aplicativo feito para motoristas e ajuda ele a evoluir todos os dias.
+  </p>
+  <div style="width:56px;height:4px;background:#00c853;border-radius:999px;margin:16px auto 0;"></div>
+</div>
+
+  </div>
   </div>
 </section>
 <noscript><style>.login-gate{display:none}body.gate-open{overflow:auto}</style></noscript>
-
+  
 <main class="page">
   <div class="page-logo"><img src="Zupi_Logo_Sem_Fundo.png" alt="Zupi"></div>
   <section class="payment-card" id="pagamento" aria-label="Ajudar o Zupi">
@@ -117,7 +138,7 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
       </div>
     </div>
 
-    <button type="button" class="pay-btn" id="pagarBtn">Ajudar com <span data-selected-amount>R$ 3,00</span> <span aria-hidden="true">→</span></button>
+    <button type="button" class="pay-btn" id="pagarBtn">Ajudar com <span data-selected-amount>R$ 3,00</span> <span aria-hidden="true">Este Mês→</span></button>
     <p class="payment-note">Pix ou cartão. Sem criar conta.</p>
 
     <div class="payment-status" id="paymentStatus" aria-live="polite">
@@ -129,13 +150,14 @@ body.gate-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:
       <div class="confirmed-main">
         <span class="confirmed-dot" aria-hidden="true"></span>
         <div><b id="confirmedTitle">Pagamento confirmado</b><span id="confirmedEmail"></span></div>
+        <p style="color:red;">Se no próximo mês você puder ajudar, ficaremos feliz, muito Obrigado!</p>
       </div>
       <div class="cadastro-aviso" id="cadastroAviso"></div>
     </div>
 
     <a class="help-btn" href="https://wa.me/5562995679219?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20Site%20Zupi%20Ajuda." target="_blank" rel="noopener" aria-label="Ajuda pelo WhatsApp">
       <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.1 3C8.9 3 3 8.8 3 16c0 2.6.8 5.1 2.2 7.2L3 29l6-2.1c2 1.2 4.4 1.9 7.1 1.9 7.2 0 13-5.8 13-13S23.3 3 16.1 3Zm0 23.7c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.8 1.7 1.7-4.6-.3-.5C4.7 19.3 4.1 17.7 4.1 16c0-6.6 5.4-12 12-12s12 5.4 12 12-5.4 10.7-12 10.7Zm6.6-8c-.4-.2-2.1-1-2.5-1.2-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-2-1-3.3-1.8-4.6-4-.3-.6.3-.6.9-1.9.1-.2 0-.4 0-.6l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.2 1.2-1.2 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.1-.9 2.4-1.7.3-.9.3-1.6.2-1.7-.1-.2-.3-.3-.7-.5Z"/></svg>
-      Ajuda
+      Enviar Comprovante no WhatsApp
     </a>
   </section>
 </main>
